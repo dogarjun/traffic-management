@@ -1,0 +1,395 @@
+{
+	"info": {
+		"name": "Traffic Management API",
+		"description": "REST API collection for Traffic Management System - CRUD operations for traffic incidents",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "traffic-management-api"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the API server is running"
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Incidents",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic?limit=10&page=1",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10",
+							"description": "Number of results per page"
+						},
+						{
+							"key": "page",
+							"value": "1",
+							"description": "Page number"
+						},
+						{
+							"key": "status",
+							"value": "",
+							"description": "Filter by status (ACTIVE, RESOLVED, IN_PROGRESS, CANCELLED)",
+							"disabled": true
+						},
+						{
+							"key": "severity",
+							"value": "",
+							"description": "Filter by severity (LOW, MEDIUM, HIGH, CRITICAL)",
+							"disabled": true
+						},
+						{
+							"key": "incidentType",
+							"value": "",
+							"description": "Filter by incident type",
+							"disabled": true
+						},
+						{
+							"key": "city",
+							"value": "",
+							"description": "Filter by city name",
+							"disabled": true
+						},
+						{
+							"key": "isActive",
+							"value": "true",
+							"description": "Get only active incidents",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Retrieve all traffic incidents with optional filtering and pagination"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Incident by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic/{{incident_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"{{incident_id}}"
+					]
+				},
+				"description": "Retrieve a specific traffic incident by ID"
+			},
+			"response": []
+		},
+		{
+			"name": "Create New Incident",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"incidentType\": \"ACCIDENT\",\n    \"severity\": \"HIGH\",\n    \"location\": {\n        \"address\": \"Highway 101, Mile Marker 42\",\n        \"city\": \"San Francisco\",\n        \"state\": \"California\",\n        \"country\": \"USA\",\n        \"coordinates\": {\n            \"latitude\": 37.7749,\n            \"longitude\": -122.4194\n        },\n        \"roadName\": \"Highway 101\",\n        \"mileMarker\": 42\n    },\n    \"description\": \"Multi-vehicle accident blocking two lanes. Emergency services on scene.\",\n    \"affectedLanes\": [\"LEFT\", \"CENTER\"],\n    \"estimatedDuration\": 120,\n    \"status\": \"ACTIVE\",\n    \"reportedBy\": \"John Doe\",\n    \"source\": \"USER\",\n    \"impact\": {\n        \"vehiclesAffected\": 250,\n        \"delayMinutes\": 30,\n        \"alternateRoutes\": [\"Highway 280\", \"El Camino Real\"]\n    },\n    \"priority\": 8,\n    \"isVerified\": false\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/traffic",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic"
+					]
+				},
+				"description": "Create a new traffic incident. Required fields: incidentType, severity, location.address, description"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Incident (Full)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"incidentType\": \"CONSTRUCTION\",\n    \"severity\": \"MEDIUM\",\n    \"location\": {\n        \"address\": \"Downtown Main Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"California\",\n        \"country\": \"USA\",\n        \"coordinates\": {\n            \"latitude\": 37.7849,\n            \"longitude\": -122.4094\n        },\n        \"roadName\": \"Main Street\",\n        \"mileMarker\": null\n    },\n    \"description\": \"Road construction work in progress. One lane closed.\",\n    \"affectedLanes\": [\"RIGHT\"],\n    \"estimatedDuration\": 240,\n    \"status\": \"IN_PROGRESS\",\n    \"reportedBy\": \"System\",\n    \"source\": \"AUTHORITY\",\n    \"impact\": {\n        \"vehiclesAffected\": 150,\n        \"delayMinutes\": 10,\n        \"alternateRoutes\": [\"Second Street\", \"Third Avenue\"]\n    },\n    \"priority\": 5,\n    \"isVerified\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/traffic/{{incident_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"{{incident_id}}"
+					]
+				},
+				"description": "Full update of a traffic incident (all fields required)"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Incident (Partial)",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"status\": \"IN_PROGRESS\",\n    \"estimatedDuration\": 60,\n    \"impact\": {\n        \"vehiclesAffected\": 200,\n        \"delayMinutes\": 20\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/traffic/{{incident_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"{{incident_id}}"
+					]
+				},
+				"description": "Partial update of a traffic incident (only include fields to update)"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Incident",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/traffic/{{incident_id}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"{{incident_id}}"
+					]
+				},
+				"description": "Delete a traffic incident"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Active Incidents",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic/active/all",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"active",
+						"all"
+					]
+				},
+				"description": "Get all active traffic incidents sorted by severity"
+			},
+			"response": []
+		},
+		{
+			"name": "Resolve Incident",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic/{{incident_id}}/resolve",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic",
+						"{{incident_id}}",
+						"resolve"
+					]
+				},
+				"description": "Mark a traffic incident as resolved"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Status",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic?status=ACTIVE",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "ACTIVE"
+						}
+					]
+				},
+				"description": "Get all incidents with ACTIVE status"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Severity",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic?severity=CRITICAL",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic"
+					],
+					"query": [
+						{
+							"key": "severity",
+							"value": "CRITICAL"
+						}
+					]
+				},
+				"description": "Get all CRITICAL severity incidents"
+			},
+			"response": []
+		},
+		{
+			"name": "Filter by Incident Type",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/api/traffic?incidentType=ACCIDENT",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"traffic"
+					],
+					"query": [
+						{
+							"key": "incidentType",
+							"value": "ACCIDENT"
+						}
+					]
+				},
+				"description": "Get all ACCIDENT type incidents"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "incident_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
